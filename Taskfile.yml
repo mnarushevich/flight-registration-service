@@ -1,0 +1,213 @@
+# https://taskfile.dev
+version: "3"
+
+vars:
+  APP_DIR: app
+  PYTHON: uv run python
+  PYTEST: uv run pytest
+  RUFF: uv run ruff
+  MYPY: uv run mypy
+
+tasks:
+  # ==========================================================================
+  # Setup
+  # ==========================================================================
+
+  install:
+    desc: Install all dependencies (including dev and test)
+    cmds:
+      - uv sync
+      - uv pip install -e ".[dev,test]"
+
+  install:dev:
+    desc: Install dev dependencies only
+    cmds:
+      - uv pip install -e ".[dev]"
+
+  install:test:
+    desc: Install test dependencies only
+    cmds:
+      - uv pip install -e ".[test]"
+
+  # ==========================================================================
+  # Server
+  # ==========================================================================
+
+  server:
+    desc: Start the Django development server
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - '{{.PYTHON}} manage.py runserver {{.CLI_ARGS | default "8000"}}'
+
+  server:prod:
+    desc: Start the server with production-like settings
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - '{{.PYTHON}} manage.py runserver --insecure {{.CLI_ARGS | default "8000"}}'
+
+  # ==========================================================================
+  # Database
+  # ==========================================================================
+
+  migrate:
+    desc: Run database migrations
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.PYTHON}} manage.py migrate"
+
+  migrations:
+    desc: Create new migrations
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.PYTHON}} manage.py makemigrations {{.CLI_ARGS}}"
+
+  # ==========================================================================
+  # Testing
+  # ==========================================================================
+
+  test:
+    desc: Run all tests
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.PYTEST}} flights/tests/ {{.CLI_ARGS}}"
+
+  test:unit:
+    desc: Run unit tests only
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.PYTEST}} flights/tests/ -m unit {{.CLI_ARGS}}"
+
+  test:integration:
+    desc: Run integration tests only
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.PYTEST}} flights/tests/ -m integration {{.CLI_ARGS}}"
+
+  test:cov:
+    desc: Run tests with coverage report
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.PYTEST}} flights/tests/ --cov=flights --cov-report=term-missing --cov-report=html {{.CLI_ARGS}}"
+
+  test:watch:
+    desc: Run tests in watch mode (requires pytest-watch)
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - uv run ptw -- flights/tests/ {{.CLI_ARGS}}
+
+  # ==========================================================================
+  # Linting
+  # ==========================================================================
+
+  lint:
+    desc: Run all linters (ruff check + format check)
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.RUFF}} check ."
+      - "{{.RUFF}} format --check ."
+
+  lint:fix:
+    desc: Fix linting issues automatically
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.RUFF}} check --fix ."
+      - "{{.RUFF}} format ."
+
+  lint:check:
+    desc: Run ruff linter check only
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.RUFF}} check . {{.CLI_ARGS}}"
+
+  format:
+    desc: Format code with ruff
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.RUFF}} format . {{.CLI_ARGS}}"
+
+  format:check:
+    desc: Check code formatting without making changes
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.RUFF}} format --check . {{.CLI_ARGS}}"
+
+  # ==========================================================================
+  # Type Checking
+  # ==========================================================================
+
+  types:
+    desc: Run mypy type checking
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.MYPY}} . {{.CLI_ARGS}}"
+
+  types:strict:
+    desc: Run mypy with strict mode
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.MYPY}} --strict . {{.CLI_ARGS}}"
+
+  types:report:
+    desc: Run mypy and generate HTML report
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.MYPY}} --html-report mypy-report . {{.CLI_ARGS}}"
+
+  # ==========================================================================
+  # Quality Assurance (Combined)
+  # ==========================================================================
+
+  check:
+    desc: Run all checks (lint + types + tests)
+    cmds:
+      - task: lint
+      - task: types
+      - task: test
+
+  ci:
+    desc: Run CI pipeline (install + check)
+    cmds:
+      - task: install
+      - task: check
+
+  # ==========================================================================
+  # Django Management
+  # ==========================================================================
+
+  shell:
+    desc: Open Django shell
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.PYTHON}} manage.py shell"
+
+  createsuperuser:
+    desc: Create a superuser
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.PYTHON}} manage.py createsuperuser"
+
+  collectstatic:
+    desc: Collect static files
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - "{{.PYTHON}} manage.py collectstatic --noinput"
+
+  # ==========================================================================
+  # Utilities
+  # ==========================================================================
+
+  clean:
+    desc: Clean up cache and build files
+    cmds:
+      - find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+      - find . -type d -name ".pytest_cache" -exec rm -rf {} + 2>/dev/null || true
+      - find . -type d -name ".mypy_cache" -exec rm -rf {} + 2>/dev/null || true
+      - find . -type d -name ".ruff_cache" -exec rm -rf {} + 2>/dev/null || true
+      - find . -type d -name "htmlcov" -exec rm -rf {} + 2>/dev/null || true
+      - find . -type f -name "*.pyc" -delete 2>/dev/null || true
+      - find . -type f -name ".coverage" -delete 2>/dev/null || true
+
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list

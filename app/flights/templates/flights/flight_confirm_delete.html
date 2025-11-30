@@ -1,0 +1,146 @@
+{% extends 'flights/base.html' %}
+
+{% block title %}Delete Flight #{{ object.id }} - FlightHub{% endblock %}
+
+{% block content %}
+<div class="page-header animate-in">
+    <a href="{% url 'flight_list' %}" class="btn btn-secondary">← Back to Flights</a>
+</div>
+
+<div class="delete-container animate-in" style="animation-delay: 100ms">
+    <div class="delete-card card">
+        <div class="delete-icon">
+            <span>⚠️</span>
+        </div>
+        
+        <h1 class="delete-title">Delete Flight</h1>
+        <p class="delete-message">
+            Are you sure you want to delete this flight?
+        </p>
+
+        <div class="flight-preview">
+            <div class="preview-route">
+                <span class="preview-city">{{ object.origin }}</span>
+                <span class="preview-arrow">→</span>
+                <span class="preview-city">{{ object.destination }}</span>
+            </div>
+            <div class="preview-details">
+                <span>Flight #{{ object.id }}</span>
+                <span>•</span>
+                <span>{{ object.duration }} min</span>
+                <span>•</span>
+                <span>{{ object.seats }} seats</span>
+            </div>
+        </div>
+
+        <p class="delete-warning">
+            This action cannot be undone. All associated data will be permanently removed.
+        </p>
+
+        <form method="post" class="delete-form">
+            {% csrf_token %}
+            <div class="delete-actions">
+                <button type="submit" class="btn btn-danger btn-large">Yes, Delete Flight</button>
+                <a href="{% url 'flight_list' %}" class="btn btn-secondary btn-large">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .delete-container {
+        max-width: 500px;
+        margin: 2rem auto;
+    }
+
+    .delete-card {
+        padding: 2.5rem;
+        text-align: center;
+    }
+
+    .delete-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(239, 68, 68, 0.15);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2.5rem;
+    }
+
+    .delete-title {
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.75rem;
+        color: var(--text-primary);
+    }
+
+    .delete-message {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .flight-preview {
+        background: var(--bg-secondary);
+        border-radius: 12px;
+        padding: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .preview-route {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .preview-city {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--accent-primary);
+    }
+
+    .preview-arrow {
+        color: var(--text-muted);
+        font-size: 1.25rem;
+    }
+
+    .preview-details {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .delete-warning {
+        color: var(--danger);
+        font-size: 0.85rem;
+        margin-bottom: 2rem;
+        padding: 1rem;
+        background: rgba(239, 68, 68, 0.1);
+        border-radius: 8px;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .delete-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .btn-large {
+        justify-content: center;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+</style>
+{% endblock %}
+

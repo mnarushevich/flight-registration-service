@@ -1,0 +1,188 @@
+{% extends 'flights/base.html' %}
+
+{% block title %}All Flights - FlightHub{% endblock %}
+
+{% block content %}
+<div class="page-header animate-in">
+    <h1 class="page-title">All Flights</h1>
+    <a href="{% url 'flight_create' %}" class="btn btn-primary">
+        <span>+</span> Add New Flight
+    </a>
+</div>
+
+{% if flights %}
+<div class="flights-grid">
+    {% for flight in flights %}
+    <div class="flight-card card animate-in" style="animation-delay: {{ forloop.counter0 }}00ms">
+        <div class="flight-header">
+            <span class="flight-id">#{{ flight.id }}</span>
+            <span class="flight-type">{{ flight.type }}</span>
+        </div>
+        
+        <div class="flight-route">
+            <div class="route-point">
+                <span class="route-code">{{ flight.origin|slice:":3"|upper }}</span>
+                <span class="route-city">{{ flight.origin }}</span>
+            </div>
+            <div class="route-line">
+                <div class="plane-icon">✈</div>
+            </div>
+            <div class="route-point">
+                <span class="route-code">{{ flight.destination|slice:":3"|upper }}</span>
+                <span class="route-city">{{ flight.destination }}</span>
+            </div>
+        </div>
+
+        <div class="flight-details">
+            <div class="detail-item">
+                <span class="detail-label">Duration</span>
+                <span class="detail-value">{{ flight.duration }} min</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Seats</span>
+                <span class="detail-value">{{ flight.seats }}</span>
+            </div>
+        </div>
+
+        <div class="flight-actions">
+            <a href="{% url 'flight_detail' flight.pk %}" class="btn btn-secondary">View</a>
+            <a href="{% url 'flight_update' flight.pk %}" class="btn btn-secondary">Edit</a>
+            <a href="{% url 'flight_delete' flight.pk %}" class="btn btn-danger">Delete</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state card animate-in">
+    <div class="empty-state-icon">🛫</div>
+    <h3>No flights yet</h3>
+    <p>Create your first flight to get started</p>
+    <a href="{% url 'flight_create' %}" class="btn btn-primary" style="margin-top: 1.5rem">
+        <span>+</span> Add Your First Flight
+    </a>
+</div>
+{% endif %}
+
+<style>
+    .flights-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .flight-card {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .flight-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .flight-id {
+        font-family: 'JetBrains Mono', monospace;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+    }
+
+    .flight-type {
+        background: linear-gradient(135deg, var(--accent-secondary), var(--accent-tertiary));
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .flight-route {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 0;
+    }
+
+    .route-point {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .route-code {
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--accent-primary);
+    }
+
+    .route-city {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+    }
+
+    .route-line {
+        flex: 1;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+        margin: 0 1rem;
+        position: relative;
+    }
+
+    .plane-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: var(--bg-card);
+        padding: 0.25rem 0.5rem;
+        font-size: 1rem;
+    }
+
+    .flight-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        padding: 1rem;
+        background: var(--bg-secondary);
+        border-radius: 10px;
+    }
+
+    .detail-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .detail-label {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .detail-value {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .flight-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .flight-actions .btn {
+        flex: 1;
+        justify-content: center;
+        padding: 0.6rem;
+        font-size: 0.85rem;
+    }
+</style>
+{% endblock %}
+

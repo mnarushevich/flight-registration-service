@@ -1,0 +1,236 @@
+# =============================================================================
+# Python
+# =============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# =============================================================================
+# Virtual Environments
+# =============================================================================
+
+.venv/
+venv/
+ENV/
+env/
+.env/
+
+# =============================================================================
+# Django
+# =============================================================================
+
+# Local settings
+local_settings.py
+*.local.py
+
+# Database
+*.sqlite3
+db.sqlite3
+
+# Static files (collected)
+staticfiles/
+static_collected/
+
+# Media files (user uploads)
+media/
+
+# Django migrations (uncomment if you want to ignore)
+# **/migrations/*.py
+# !**/migrations/__init__.py
+
+# =============================================================================
+# Testing & Coverage
+# =============================================================================
+
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+nosetests.xml
+pytest_cache/
+
+# =============================================================================
+# Type Checking
+# =============================================================================
+
+.mypy_cache/
+.dmypy.json
+dmypy.json
+mypy-report/
+
+# =============================================================================
+# Linting
+# =============================================================================
+
+.ruff_cache/
+
+# =============================================================================
+# IDE / Editors
+# =============================================================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm / JetBrains
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+.vim/
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+
+# Cursor
+.cursor/
+.history/
+
+# =============================================================================
+# OS Generated
+# =============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.directory
+
+# =============================================================================
+# Environment Variables
+# =============================================================================
+
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+
+# =============================================================================
+# Package Managers
+# =============================================================================
+
+# uv
+# Note: uv.lock should typically be committed for reproducible builds
+# Uncomment if you don't want to track it:
+# uv.lock
+
+# pip
+pip-wheel-metadata/
+
+# =============================================================================
+# Logs
+# =============================================================================
+
+*.log
+logs/
+log/
+
+# =============================================================================
+# Secrets & Credentials
+# =============================================================================
+
+*.pem
+*.key
+secrets.json
+credentials.json
+
+# =============================================================================
+# Miscellaneous
+# =============================================================================
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Redis
+dump.rdb
+
+# Docker
+docker-compose.override.yml
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+
+# Task runner
+.task/
+

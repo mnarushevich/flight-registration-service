@@ -1,0 +1,251 @@
+{% extends 'flights/base.html' %}
+
+{% block title %}Flight #{{ flight.id }} - FlightHub{% endblock %}
+
+{% block content %}
+<div class="page-header animate-in">
+    <a href="{% url 'flight_list' %}" class="btn btn-secondary">← Back to Flights</a>
+</div>
+
+<div class="detail-container animate-in" style="animation-delay: 100ms">
+    <div class="detail-card card">
+        <div class="detail-header">
+            <div class="flight-badge">
+                <span class="flight-id">Flight #{{ flight.id }}</span>
+                <span class="flight-type">{{ flight.type }}</span>
+            </div>
+        </div>
+
+        <div class="route-display">
+            <div class="route-origin">
+                <span class="city-code">{{ flight.origin|slice:":3"|upper }}</span>
+                <span class="city-name">{{ flight.origin }}</span>
+            </div>
+            <div class="route-visual">
+                <div class="route-path">
+                    <div class="path-line"></div>
+                    <div class="path-plane">✈</div>
+                </div>
+                <span class="duration-badge">{{ flight.duration }} min</span>
+            </div>
+            <div class="route-destination">
+                <span class="city-code">{{ flight.destination|slice:":3"|upper }}</span>
+                <span class="city-name">{{ flight.destination }}</span>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-icon">🕐</div>
+                <div class="info-content">
+                    <span class="info-label">Duration</span>
+                    <span class="info-value">{{ flight.duration }} minutes</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">💺</div>
+                <div class="info-content">
+                    <span class="info-label">Total Seats</span>
+                    <span class="info-value">{{ flight.seats }}</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">🎫</div>
+                <div class="info-content">
+                    <span class="info-label">Flight Type</span>
+                    <span class="info-value">{{ flight.type }}</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">👥</div>
+                <div class="info-content">
+                    <span class="info-label">Passengers</span>
+                    <span class="info-value">{{ flight.passengers.count }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{% url 'flight_update' flight.pk %}" class="btn btn-primary">Edit Flight</a>
+            <a href="{% url 'flight_delete' flight.pk %}" class="btn btn-danger">Delete Flight</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .detail-container {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .detail-card {
+        padding: 2.5rem;
+    }
+
+    .detail-header {
+        margin-bottom: 2rem;
+    }
+
+    .flight-badge {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .flight-id {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .flight-type {
+        background: linear-gradient(135deg, var(--accent-secondary), var(--accent-tertiary));
+        color: white;
+        padding: 0.35rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .route-display {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2rem;
+        background: var(--bg-secondary);
+        border-radius: 16px;
+        margin-bottom: 2rem;
+    }
+
+    .route-origin,
+    .route-destination {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .city-code {
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .city-name {
+        color: var(--text-secondary);
+        font-size: 1rem;
+    }
+
+    .route-visual {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0 2rem;
+    }
+
+    .route-path {
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+        position: relative;
+        border-radius: 2px;
+    }
+
+    .path-plane {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: var(--bg-secondary);
+        padding: 0.5rem;
+        font-size: 1.5rem;
+    }
+
+    .duration-badge {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.25rem;
+        background: var(--bg-secondary);
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+    }
+
+    .info-icon {
+        font-size: 1.75rem;
+    }
+
+    .info-content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .info-label {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .info-value {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .action-buttons .btn {
+        flex: 1;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    @media (max-width: 600px) {
+        .route-display {
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .route-visual {
+            width: 100%;
+            padding: 1rem 0;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+

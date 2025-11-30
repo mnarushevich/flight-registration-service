@@ -1,0 +1,148 @@
+{% extends 'flights/base.html' %}
+
+{% block title %}{% if object %}Edit Flight{% else %}Create Flight{% endif %} - FlightHub{% endblock %}
+
+{% block content %}
+<div class="page-header animate-in">
+    <a href="{% url 'flight_list' %}" class="btn btn-secondary">← Back to Flights</a>
+</div>
+
+<div class="form-container animate-in" style="animation-delay: 100ms">
+    <div class="form-card card">
+        <div class="form-header">
+            <h1 class="form-title">{% if object %}Edit Flight #{{ object.id }}{% else %}Create New Flight{% endif %}</h1>
+            <p class="form-subtitle">{% if object %}Update the flight details below{% else %}Fill in the details to add a new flight{% endif %}</p>
+        </div>
+
+        <form method="post" class="flight-form">
+            {% csrf_token %}
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="id_origin" class="form-label">Origin City</label>
+                    {{ form.origin }}
+                    {% if form.origin.errors %}
+                    <span class="form-error">{{ form.origin.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_destination" class="form-label">Destination City</label>
+                    {{ form.destination }}
+                    {% if form.destination.errors %}
+                    <span class="form-error">{{ form.destination.errors.0 }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="id_duration" class="form-label">Duration (minutes)</label>
+                    {{ form.duration }}
+                    {% if form.duration.errors %}
+                    <span class="form-error">{{ form.duration.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_seats" class="form-label">Number of Seats</label>
+                    {{ form.seats }}
+                    {% if form.seats.errors %}
+                    <span class="form-error">{{ form.seats.errors.0 }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="id_type" class="form-label">Flight Type</label>
+                {{ form.type }}
+                {% if form.type.errors %}
+                <span class="form-error">{{ form.type.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-large">
+                    {% if object %}Update Flight{% else %}Create Flight{% endif %}
+                </button>
+                <a href="{% url 'flight_list' %}" class="btn btn-secondary btn-large">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .form-card {
+        padding: 2.5rem;
+    }
+
+    .form-header {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .form-title {
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, var(--text-primary), var(--accent-primary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .form-subtitle {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    .flight-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+    }
+
+    .form-error {
+        display: block;
+        color: var(--danger);
+        font-size: 0.8rem;
+        margin-top: 0.5rem;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .btn-large {
+        flex: 1;
+        justify-content: center;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+
+    @media (max-width: 600px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
